@@ -1,23 +1,33 @@
-import InteractiveCard from "./InteractiveCard";
+'use client'
+import Image from "next/image";
+import { Rating } from "@mui/material";
 
 type CardProps = {
   venueName: string;
   imgSrc: string;
+  rating: number;
+  onRatingChange: (venueName: string, rating: number) => void;
 };
 
-export default function Card({ venueName, imgSrc }: CardProps) {
+export default function Card({ venueName, imgSrc, rating, onRatingChange }: CardProps) {
   return (
-    <InteractiveCard>
-      <div className="w-72 overflow-hidden rounded-lg bg-white shadow-md">
-        <img
-          src={imgSrc}
-          alt={venueName}
-          className="h-48 w-full object-cover"
-        />
-        <div className="p-4">
-          <h2 className="text-2xl font-bold">{venueName}</h2>
-        </div>
-      </div>
-    </InteractiveCard>
+    <div className="w-[350px] rounded-lg bg-white shadow-lg p-5">
+      <Image
+        src={imgSrc}
+        alt={venueName}
+        width={350}
+        height={250}
+        className="w-full rounded-lg"
+      />
+      <div className="pt-5 text-xl font-medium">{venueName}</div>
+
+      <Rating
+        id={`${venueName} Rating`}
+        name={`${venueName} Rating`}
+        data-testid={`${venueName} Rating`}
+        value={rating}
+        onChange={(event, newValue) => onRatingChange(venueName, newValue ?? 0)}
+      />
+    </div>
   );
 }
